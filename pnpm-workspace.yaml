@@ -1,0 +1,64 @@
+packages:
+  - libs/*
+
+registry: https://npm.flatt.tech/
+networkConcurrency: 8
+fetchRetries: 6
+fetchRetryMintimeout: 10000
+fetchRetryMaxtimeout: 120000
+
+catalogMode: prefer
+catalogPrune: true
+minimumReleaseAgeExcludePrune: true
+
+catalog:
+  "@r_masseater/masseater-utils": 0.18.0
+  "@r_masseater/msch": 0.143.0
+  "@textlint/kernel": 16.1.4
+  "@textlint/textlint-plugin-markdown": 16.1.4
+  "@textlint/types": 16.1.4
+  "@types/node": 26.6.11
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  oxlint-tsgolint: 7.0.2009
+catalogs:
+  stack:
+    "@effect/tsgo": 0.76.0
+    effect: 4.2.1
+    fallow: 3.52.0
+    fallow-type-aware: 3.52.0
+    tsrs: 7.1.0-beta.tsrs7
+    typescript: 7.1.0-beta
+    vite-plus: 1.9.0
+overrides:
+  vite@*: "catalog:" # exit: unused
+  glob@<=14.0.5: ^14.0.6 # exit: unused
+permissions:
+  "@r_masseater/masseater-utils":
+    skills: true
+  "@r_masseater/msch":
+    skills: true
+  fallow:
+    skills: true
+peerDependencyRules:
+  allowAny:
+    - vite
+allowBuilds:
+  "@r_masseater/vite-plus-adopt": true
+audit:
+  ignorePrune: true
+patchedDependencies:
+  "fallow-type-aware@3.52.0": patches/fallow-type-aware@3.52.0.patch # exit: npm:fallow-type-aware@>3.53.0
+minimumReleaseAgeExclude:
+  - "@voidzero-dev/vite-plus-core@8.4.0"
+  - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"
+  - "@voidzero-dev/vite-plus-darwin-x64@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@1.9.0"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.9.0"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0"
+  - vite-plus@1.9.0
+  - "@r_masseater/*"
+  - effect
+  - "@effect/*"

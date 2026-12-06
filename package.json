@@ -1,11 +1,39 @@
 {
-  "name": "@masseater.dev/zenn-articles",
-  "version": "0.0.0",
+  "name": "zenn-repository",
+  "version": "0.0.1",
   "private": true,
-  "description": "Articles and books that Zenn publishes from this directory.",
+  "description": "masseater's Zenn articles and books, which Zenn publishes from main.",
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "masseater",
+    "url": "https://github.com/masseater"
+  },
   "type": "module",
+  "scripts": {
+    "prepare": "vp config && effect-tsgo patch --typescript --oxlint --tsrs && msch --prepare"
+  },
   "devDependencies": {
+    "@effect/tsgo": "catalog:stack",
+    "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/msch": "catalog:",
-    "vite-plus": "catalog:stack"
+    "@types/node": "catalog:",
+    "effect": "catalog:stack",
+    "fallow": "catalog:stack",
+    "fallow-type-aware": "catalog:stack",
+    "oxlint-tsgolint": "catalog:",
+    "tsrs": "catalog:stack",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack",
+    "zenn-markdown": "workspace:*"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "26.14.0"
   }
 }
