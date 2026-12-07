@@ -8,7 +8,7 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/features/process-zenn-markdown/index.ts"
+    ".": "./src/index.ts"
   },
   "dependencies": {
     "@textlint/textlint-plugin-markdown": "catalog:",
