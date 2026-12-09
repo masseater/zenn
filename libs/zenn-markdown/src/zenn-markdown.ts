@@ -2,10 +2,15 @@ import markdown from "@textlint/textlint-plugin-markdown";
 import type { TextlintPluginOptions } from "@textlint/types";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
+/** @hime5 zenn-markdown.container-fence */
 const CONTAINER_FENCE = ":::";
+/** @hime5 zenn-markdown.line-break */
 const LINE_BREAK = "\n";
+/** @hime5 zenn-markdown.blank-space */
 const BLANK = " ";
+/** @hime5 zenn-markdown.image-size-pattern */
 const IMAGE_SIZE = /(?<=!\[[^\]]*\]\(\S+) =\d*x\d*(?=\))/gu;
+/** @hime5 zenn-markdown.inclusive-index-offset */
 const NEXT = 1;
 
 type MarkdownProcessor = InstanceType<typeof markdown.Processor>;
@@ -75,4 +80,5 @@ class ZennMarkdownProcessor {
   }
 }
 
+/** @hime5 zenn-markdown.plugin */
 export const zennMarkdown = { Processor: ZennMarkdownProcessor };
