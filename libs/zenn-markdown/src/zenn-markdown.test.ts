@@ -5,6 +5,7 @@ import { describe, expect, test } from "vite-plus/test";
 
 import { zennMarkdown } from "./zenn-markdown.ts";
 
+/** @hime5 zenn-markdown.test-article-path */
 const ARTICLE = "article.md";
 
 const everySentence: TextlintRuleModule = (context) => ({
