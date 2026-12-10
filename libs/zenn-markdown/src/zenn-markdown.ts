@@ -8,33 +8,104 @@ const CONTAINER_FENCE = ":::";
 const LINE_BREAK = "\n";
 /** @hime5 zenn-markdown.blank-space */
 const BLANK = " ";
-/** @hime5 zenn-markdown.image-size-pattern */
-const IMAGE_SIZE = /(?<=!\[[^\]]*\]\(\S+) =\d*x\d*(?=\))/gu;
+/** @hime5 zenn-markdown.image-open */
+const IMAGE_OPEN = "![";
+/** @hime5 zenn-markdown.size-prefix */
+const SIZE_PREFIX = " =";
 /** @hime5 zenn-markdown.inclusive-index-offset */
 const NEXT = 1;
+/** @hime5 zenn-markdown.start-index */
+const START = 0;
 
 type MarkdownProcessor = InstanceType<typeof markdown.Processor>;
 type Processing = ReturnType<MarkdownProcessor["processor"]>;
 
 const spaces = (text: string): string => Str.repeat(text.length)(BLANK);
 
-const sizeIndices = (line: string): readonly number[] =>
+const isDigit = (character: string): boolean => character >= "0" && character <= "9";
+
+const isWhitespace = (character: string): boolean => Str.isEmpty(Str.trim(character));
+
+const charAt = (line: string, index: number): string =>
+  Option.getOrElse(Str.charAt(index)(line), () => "");
+
+const indexOfFrom = (line: string, target: string, from: number): Option.Option<number> =>
   pipe(
-    Arr.fromIterable(Str.matchAll(IMAGE_SIZE)(line)),
-    Arr.flatMap((found) =>
+    Str.slice(from)(line),
+    Str.indexOf(target),
+    Option.map((offset) => from + offset),
+  );
+
+const skipWhile = (
+  line: string,
+  from: number,
+  predicate: (character: string) => boolean,
+): number => {
+  let cursor = from;
+  while (cursor < line.length && predicate(charAt(line, cursor))) {
+    cursor += NEXT;
+  }
+  return cursor;
+};
+
+const sizeEnd = (line: string, sizeStart: number): Option.Option<number> => {
+  const afterWidth = skipWhile(line, sizeStart + SIZE_PREFIX.length, isDigit);
+  if (charAt(line, afterWidth) !== "x") {
+    return Option.none();
+  }
+  const afterHeight = skipWhile(line, afterWidth + NEXT, isDigit);
+  if (charAt(line, afterHeight) !== ")") {
+    return Option.none();
+  }
+  return Option.some(afterHeight - NEXT);
+};
+
+const sizeRangeAfter = (
+  line: string,
+  openIndex: number,
+): Option.Option<readonly [number, number]> =>
+  pipe(
+    indexOfFrom(line, "]", openIndex + IMAGE_OPEN.length),
+    Option.filter((closeBracket) => charAt(line, closeBracket + NEXT) === "("),
+    Option.flatMap((closeBracket) => {
+      const urlStart = closeBracket + IMAGE_OPEN.length;
+      const sizeStart = skipWhile(
+        line,
+        urlStart,
+        (character) => !isWhitespace(character) && character !== ")",
+      );
+      if (sizeStart === urlStart || !Str.startsWith(SIZE_PREFIX)(Str.slice(sizeStart)(line))) {
+        return Option.none();
+      }
+      return Option.map(sizeEnd(line, sizeStart), (end): readonly [number, number] => [
+        sizeStart,
+        end,
+      ]);
+    }),
+  );
+
+const nextSize = (
+  line: string,
+  from: number,
+): Option.Option<readonly [readonly number[], number]> =>
+  pipe(
+    indexOfFrom(line, IMAGE_OPEN, from),
+    Option.map((openIndex) =>
       pipe(
-        Option.fromUndefinedOr(found.index),
-        Option.map((start) =>
-          pipe(
-            Arr.head(found),
-            Option.map((size) => Arr.range(start, start + size.length - NEXT)),
-            Option.getOrElse((): readonly number[] => []),
-          ),
-        ),
-        Option.getOrElse((): readonly number[] => []),
+        sizeRangeAfter(line, openIndex),
+        Option.match({
+          onNone: (): readonly [readonly number[], number] => [[], openIndex + IMAGE_OPEN.length],
+          onSome: ([start, end]): readonly [readonly number[], number] => [
+            Arr.range(start, end),
+            end + NEXT,
+          ],
+        }),
       ),
     ),
   );
+
+const sizeIndices = (line: string): readonly number[] =>
+  Arr.flatten(Arr.unfold(START, (cursor) => nextSize(line, cursor)));
 
 const withoutImageSizes = (line: string): string => {
   const blankAt = sizeIndices(line);
