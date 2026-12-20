@@ -18,12 +18,5 @@ export default defineConfig({
     },
     run: { remoteCache: "https://task-cache.masseater.dev/projects" },
   })),
-  skills: {
-    "philtzjp/skills": {
-      commit: "996c255918e69d657641e17bfc08a1262e66ba88",
-      root: ".agents/skills",
-      skills: ["japanese"],
-    },
-  },
   msch: {},
 });
