@@ -16,6 +16,7 @@ export default defineConfig({
         },
       ],
     },
+    fallow: { typeAware: { apiEntryPoints: ["vite.config.ts"] } },
     run: { remoteCache: "https://task-cache.masseater.dev/projects" },
   })),
   msch: {},

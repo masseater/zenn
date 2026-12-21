@@ -23,8 +23,8 @@ catalogs:
   stack:
     "@effect/tsgo": 0.78.0
     effect: 4.2.1
-    fallow: 3.52.0
-    fallow-type-aware: 3.52.0
+    fallow: 3.59.0
+    fallow-type-aware: 3.59.0
     tsrs: 7.1.0-beta.tsrs7
     typescript: 7.1.0-beta
     vite-plus: 1.10.0
@@ -42,8 +42,6 @@ allowBuilds:
   "@r_masseater/vite-plus-adopt": true
 audit:
   ignorePrune: true
-patchedDependencies:
-  "fallow-type-aware@3.52.0": patches/fallow-type-aware@3.52.0.patch # exit: npm:fallow-type-aware@>3.53.0
 minimumReleaseAgeExclude:
   - "@r_masseater/*"
   - effect
