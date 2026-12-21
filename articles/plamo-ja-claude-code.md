@@ -33,7 +33,7 @@ Claude Code の[フック](https://code.claude.com/docs/en/hooks)だけで動い
 | `PreToolUse`     | `AskUserQuestion` などの入力を訳し、`updatedInput` で差し替える         |
 | `PostToolUse`    | 差し替えが通ったかを記録する                                            |
 
-`MessageDisplay` が変えるのは表示だけなので、Claude の文脈は英語のままです。コードとバッククォートの中は訳しません。詳細は[コード](https://github.com/masseater/skills/tree/main/plugins/plamo-ja)を見てください。
+`MessageDisplay` が変えるのは表示だけなので、Claude の文脈は英語のままです。コードとバッククォートの中は訳しません。詳細は[コード](https://github.com/masseater/agent-plugins/tree/main/plugins/plamo-ja)を見てください。
 
 ## 実際の出力での比較
 
@@ -44,7 +44,7 @@ Claude Code の[フック](https://code.claude.com/docs/en/hooks)だけで動い
 素の Claude の出力です。
 
 > **まだ反映されていません**
-> このリポジトリにはリモートがないので、修正はローカルの master への commit（`d089f03`）だけです。PR は作れていません。配布元の masseater/skills の `plugins/plamo-ja` に入れるまで、各セッションには反映されません。そちらに PR を出してよければ、その作業をします。
+> このリポジトリにはリモートがないので、修正はローカルの master への commit（`d089f03`）だけです。PR は作れていません。配布元の masseater/agent-plugins の `plugins/plamo-ja` に入れるまで、各セッションには反映されません。そちらに PR を出してよければ、その作業をします。
 
 plamo-ja
 
@@ -111,7 +111,7 @@ plamo-ja
 ## インストール
 
 ```text
-/plugin marketplace add masseater/skills
+/plugin marketplace add masseater/agent-plugins
 /plugin install plamo-ja@masseater
 ```
 
