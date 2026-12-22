@@ -4,7 +4,7 @@ Follow `mstyle`, a skill in the `mstyle` plugin of [masseater/agent-plugins](git
 
 Each workspace has its own AGENTS.md describing it and the rules that apply only there. Read it before changing that workspace.
 
-This repository holds masseater's Zenn articles in `articles/`, books in `books/` and their images in `images/`. Zenn's GitHub integration publishes them from main, so a change merged to main is a change to a published article. Articles are written properly for other people to read.
+This repository holds masseater's Zenn articles in `articles/`, books in `books/` and their images in `images/`. Zenn's GitHub integration still reads the `zenn` branch of [masseater/masseater.dev](github:masseater/masseater.dev), where the articles were before they moved here, and the owner leaves it so. A change merged to main here does not change a published article. Articles are written properly for other people to read.
 
 ## Tech stack
 

@@ -1,6 +1,6 @@
 # zenn
 
-main に入れた `articles/` の記事と `books/` の本を、Zenn が masseater の記事として公開する。
+masseater が [Zenn](https://zenn.dev/masseater) に出す記事を `articles/` に、本を `books/` に置く。
 
 ## License
 

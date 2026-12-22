@@ -2,7 +2,7 @@
   "name": "zenn",
   "version": "0.0.1",
   "private": true,
-  "description": "masseater's Zenn articles and books, which Zenn publishes from main.",
+  "description": "The source of masseater's Zenn articles and books.",
   "license": "AGPL-3.0-only",
   "author": {
     "name": "masseater",
