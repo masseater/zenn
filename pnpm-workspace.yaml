@@ -12,13 +12,12 @@ minimumReleaseAgeExcludePrune: true
 
 catalog:
   "@r_masseater/workers-otel": 0.20.5
-  "@r_masseater/msch": 0.207.2
+  "@r_masseater/msch": 0.212.0
   "@textlint/kernel": 16.2.1
   "@textlint/textlint-plugin-markdown": 16.2.1
   "@textlint/types": 16.2.1
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
-  oxlint-tsgolint: 7.1.2000
 catalogs:
   stack:
     "@effect/tsgo": 0.80.0
@@ -46,14 +45,11 @@ minimumReleaseAgeExclude:
   - "@effect/*"
   - vite-plus
   - oxlint
-  - oxlint-tsgolint
-  - oxlint-plugin-eslint
   - oxfmt
   - tsrs
   - vitest
   - "@voidzero-dev/*"
   - "@oxlint/*"
-  - "@oxlint-tsgolint/*"
   - "@oxfmt/*"
   - "@oxc-project/*"
   - "@tsrs/*"
