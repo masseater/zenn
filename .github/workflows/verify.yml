@@ -21,7 +21,7 @@ jobs:
       contents: read
       id-token: write
     concurrency:
-      group: verify-${{ github.ref }}
+      group: verify-${{ github.ref }}-${{ github.event_name }}
     env:
       OTEL_TRACES_EXPORTER: otlp
       OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
