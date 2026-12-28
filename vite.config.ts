@@ -7,7 +7,7 @@ export default defineConfig({
     pluginModules: { "zenn-markdown": zennMarkdown },
     sources: [
       {
-        files: ["articles/**/*.md", "books/**/*.md"],
+        files: ["[ab]*s/**/*.md"],
         plugins: { "zenn-markdown": true },
         rules: {
           "preset-ja-technical-writing": {
