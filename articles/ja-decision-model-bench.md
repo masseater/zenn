@@ -24,7 +24,7 @@ https://github.com/masseater/decision-bench
 
 ## 作ったきっかけ
 
-decision model は、文章を生成せずに「どれを選ぶか」「はい / いいえの確率」だけを返すモデルです。2026 年 9 月 15 日に [TypeSafe](https://typesafe.ai) が [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) をリリースしてから世界的なブームになり、各社が色んなモデルを出しています。
+decision model は文章を生成せずに「どれを選ぶか」「はい / いいえの確率」だけを返すモデルです。2026 年 9 月 15 日に [TypeSafe](https://typesafe.ai) が [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) をリリースしてから世界的なブームになり、各社が色んなモデルを出しています。
 
 自分はタイムラインや友人がワイワイしているのを見て数日遅れで使い始めたのですが、使ってみてめちゃくちゃ革命を感じました。その革命に感動し、とりあえず [Claude Code](https://code.claude.com/docs) のハーネスに Jev を組み込み始めました。[jev-lint](https://github.com/mizchi/jev-lint)、[jev-pruner](https://github.com/tamaratran/jev-pruner)、[fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction)、[jevgrep](https://github.com/dzhng/jevgrep) などを入れたり、自作の [cc-jev-teacher](https://github.com/masseater/agent-plugins/tree/main/plugins/cc-jev-teacher) を作ったりしています。
 
@@ -48,7 +48,7 @@ decision model は、文章を生成せずに「どれを選ぶか」「はい /
 
 本来ベンチマークは人間がちゃんとチェックすべきですが、流石に嫌なので、業務ルール判定のテストケースの作成は [Claude Opus 5.5](https://www.anthropic.com/claude/opus)(effort high)にやらせちゃってます。[Opus の日本語性能はかなりトップクラス](https://nejumi.ai)(Nejumi LLM リーダーボードでは前世代の Opus 5 が首位)なので参考になるはずです。ただ、あくまで個人が思いつきで作ったものなので、その点はご承知おきください。
 
-正解は、1 問ごとに `claude -p` を構造化出力で 3 回独立に呼んで付けています。3 回とも一致した問題だけを採点に使い、割れた問題は「hard」として別集計にする設計でした。
+正解は 1 問ごとに `claude -p` を構造化出力で 3 回独立に呼んで付けています。3 回とも一致した問題だけを採点に使い、割れた問題は「hard」として別集計にする設計でした。
 
 ところが実際に回すと、票が割れたのは 1 件だけで、hard が機能しませんでした。そこで、多数決が作成時の意図と食い違う問題も hard に含めました。意図した答えは、対の片方が適合で、もう片方が不適合になるというものです。
 

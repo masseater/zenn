@@ -12,7 +12,7 @@ minimumReleaseAgeExcludePrune: true
 
 catalog:
   "@r_masseater/workers-otel": 0.22.1
-  "@r_masseater/msch": 0.212.13
+  "@r_masseater/msch": 0.213.0
   "@textlint/kernel": 16.2.1
   "@textlint/textlint-plugin-markdown": 16.2.1
   "@textlint/types": 16.2.1
@@ -22,8 +22,8 @@ catalogs:
   stack:
     "@effect/tsgo": 0.80.0
     effect: 4.2.2
-    fallow: 3.59.1
-    fallow-type-aware: 3.59.1
+    fallow: 4.1.0
+    fallow-type-aware: 4.1.0
     tsrs: 7.1.0
     typescript: 7.1.2
     vite-plus: 1.12.0
