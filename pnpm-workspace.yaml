@@ -13,9 +13,9 @@ minimumReleaseAgeExcludePrune: true
 catalog:
   "@r_masseater/workers-otel": 0.22.3
   "@r_masseater/msch": 0.216.2
-  "@textlint/kernel": 16.2.1
-  "@textlint/textlint-plugin-markdown": 16.2.1
-  "@textlint/types": 16.2.1
+  "@textlint/kernel": 16.2.2
+  "@textlint/textlint-plugin-markdown": 16.2.2
+  "@textlint/types": 16.2.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
 catalogs:
