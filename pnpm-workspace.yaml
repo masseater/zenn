@@ -12,7 +12,7 @@ minimumReleaseAgeExcludePrune: true
 
 catalog:
   "@r_masseater/workers-otel": 0.23.1
-  "@r_masseater/msch": 0.216.3
+  "@r_masseater/msch": 0.216.6
   "@textlint/kernel": 16.2.2
   "@textlint/textlint-plugin-markdown": 16.2.2
   "@textlint/types": 16.2.2
