@@ -1,6 +1,6 @@
 import markdown from "@textlint/textlint-plugin-markdown";
 import type { TextlintPluginOptions } from "@textlint/types";
-import { Array as Arr, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Number as Num, Option, String as Str, pipe } from "effect";
 
 /** @hime5 zenn-markdown.container-fence */
 const CONTAINER_FENCE = ":::";
@@ -12,8 +12,6 @@ const BLANK = " ";
 const IMAGE_OPEN = "![";
 /** @hime5 zenn-markdown.size-prefix */
 const SIZE_PREFIX = " =";
-/** @hime5 zenn-markdown.inclusive-index-offset */
-const NEXT = 1;
 /** @hime5 zenn-markdown.start-index */
 const START = 0;
 
@@ -43,7 +41,7 @@ const skipWhile = (
 ): number => {
   let cursor = from;
   while (cursor < line.length && predicate(charAt(line, cursor))) {
-    cursor += NEXT;
+    cursor = Num.increment(cursor);
   }
   return cursor;
 };
@@ -53,11 +51,11 @@ const sizeEnd = (line: string, sizeStart: number): Option.Option<number> => {
   if (charAt(line, afterWidth) !== "x") {
     return Option.none();
   }
-  const afterHeight = skipWhile(line, afterWidth + NEXT, isDigit);
+  const afterHeight = skipWhile(line, Num.increment(afterWidth), isDigit);
   if (charAt(line, afterHeight) !== ")") {
     return Option.none();
   }
-  return Option.some(afterHeight - NEXT);
+  return Option.some(Num.decrement(afterHeight));
 };
 
 const sizeRangeAfter = (
@@ -66,7 +64,7 @@ const sizeRangeAfter = (
 ): Option.Option<readonly [number, number]> =>
   pipe(
     indexOfFrom(line, "]", openIndex + IMAGE_OPEN.length),
-    Option.filter((closeBracket) => charAt(line, closeBracket + NEXT) === "("),
+    Option.filter((closeBracket) => charAt(line, Num.increment(closeBracket)) === "("),
     Option.flatMap((closeBracket) => {
       const urlStart = closeBracket + IMAGE_OPEN.length;
       const sizeStart = skipWhile(
@@ -97,7 +95,7 @@ const nextSize = (
           onNone: (): readonly [readonly number[], number] => [[], openIndex + IMAGE_OPEN.length],
           onSome: ([start, end]): readonly [readonly number[], number] => [
             Arr.range(start, end),
-            end + NEXT,
+            Num.increment(end),
           ],
         }),
       ),
